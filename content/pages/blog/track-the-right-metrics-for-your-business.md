@@ -8,8 +8,8 @@ excerpt: >-
   facere sit repellat quidem qui alias nostrum et earum enim. Cum quis sint eos
   dolor quas ad odit ipsum qui quia eius.
 featuredImage:
-  url: /images/abstract-feature3.svg
-  altText: Thumbnail
+  url: /images/editorial/business-analytics.webp
+  altText: Business metrics and charts on a laptop
   type: ImageBlock
   styles:
     self:
@@ -20,7 +20,6 @@ isDraft: false
 seo:
   metaTitle: Track the right analytics for your business
   metaDescription: You can add the excerpt and main keywords of your blog post here.
-  socialImage: /images/abstract-feature3.svg
   type: Seo
 colors: bg-light-fg-dark
 styles:
