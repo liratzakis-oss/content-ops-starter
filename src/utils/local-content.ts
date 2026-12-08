@@ -32,7 +32,7 @@ function contentFilesInPath(dir: string) {
 }
 
 const translatedFields = new Set([
-    'title', 'subtitle', 'text', 'label', 'altText', 'placeholder', 'excerpt', 'description',
+    'title', 'subtitle', 'tagline', 'text', 'label', 'altText', 'placeholder', 'excerpt', 'description',
     'role', 'bio', 'copyrightText', 'titleSuffix', 'caption', 'metaTitle', 'metaDescription', 'price', 'details', 'features'
 ]);
 
