@@ -5,6 +5,7 @@ import frontmatter from 'front-matter';
 import { allModels } from '../../sources/local/models';
 import { Config } from '../../sources/local/models/Config';
 import { getPageUrl } from './page-utils';
+import greekStrings from '../../locales/el/strings.json';
 
 // TODO use types?
 
@@ -30,7 +31,34 @@ function contentFilesInPath(dir: string) {
     return globSync(globPattern);
 }
 
-function readContent(file: string) {
+const translatedFields = new Set([
+    'title', 'subtitle', 'text', 'label', 'altText', 'placeholder', 'excerpt', 'description',
+    'role', 'bio', 'copyrightText', 'titleSuffix', 'caption', 'metaTitle', 'metaDescription', 'price', 'details', 'features'
+]);
+
+function translateContent(value: unknown, locale: string, field = ''): unknown {
+    if (Array.isArray(value)) {
+        return value.map((item) => translateContent(item, locale, field));
+    }
+    if (value && Object.getPrototypeOf(value) === Object.prototype) {
+        return Object.fromEntries(
+            Object.entries(value).map(([key, item]) => [key, translateContent(item, locale, key)])
+        );
+    }
+    if (typeof value !== 'string' || !translatedFields.has(field)) {
+        return value;
+    }
+    if (locale === 'en') {
+        return value === 'Ευέλικτες Τιμές' ? 'Flexible Pricing' : value;
+    }
+    const text = value.trim();
+    if (Object.prototype.hasOwnProperty.call(greekStrings, text)) {
+        return value.replace(text, () => greekStrings[text]);
+    }
+    return value;
+}
+
+function readContent(file: string, locale: string) {
     const rawContent = fs.readFileSync(file, 'utf8');
     let content = null;
     switch (path.extname(file).substring(1)) {
@@ -46,6 +74,19 @@ function readContent(file: string) {
             break;
         default:
             throw Error(`Unhandled file type: ${file}`);
+    }
+
+    content = translateContent(content, locale);
+    if (locale === 'el' && content.markdown_content?.trim()) {
+        const translation = path.join('locales/el', path.basename(file));
+        if (fs.existsSync(translation)) {
+            content.markdown_content = fs.readFileSync(translation, 'utf8');
+        } else {
+            content.markdown_content = content.markdown_content
+                .replace('_By Clara White - VP of Marketing_', '_Clara White, αντιπρόεδρος μάρκετινγκ_')
+                .replace('_By Gordon Red - Director of IT_', '_Gordon Red, διευθυντής πληροφορικής_')
+                .replace('_By Laura Gómez - Product Marketing Manager_', '_Laura Gómez, υπεύθυνη μάρκετινγκ προϊόντων_');
+        }
     }
 
     // Make Sourcebit-compatible
@@ -90,9 +131,9 @@ function resolveReferences(content, fileToContent) {
     }
 }
 
-export function allContent() {
+export function allContent(locale = 'en') {
     const [data, pages] = [dataDir, pagesDir].map((dir) => {
-        return contentFilesInPath(dir).map((file) => readContent(file));
+        return contentFilesInPath(dir).map((file) => readContent(file, locale));
     });
     const objects = [...pages, ...data];
     const fileToContent = Object.fromEntries(objects.map((e) => [e.__metadata.id, e]));

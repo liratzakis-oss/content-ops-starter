@@ -11,10 +11,10 @@ export default function PostFeedLayout(props) {
     const { page, site } = props;
     const BaseLayout = getBaseLayoutComponent(page.baseLayout, site.baseLayout);
     const { enableAnnotations = true } = site;
-    const { title, topSections = [], bottomSections = [], pageIndex, baseUrlPath, numOfPages, enableSearch, items, postFeed } = page;
+    const { title, topSections = [], bottomSections = [], pageIndex, baseUrlPath, numOfPages, enableSearch, searchPosts, items, postFeed } = page;
     const PostFeedSection = getComponent('PostFeedSection');
     const pageLinks = PageLinks({ pageIndex, baseUrlPath, numOfPages });
-    const searchBox = SearchBox({ enableSearch });
+    const searchBox = SearchBox({ enableSearch, searchPosts });
 
     return (
         <BaseLayout page={page} site={site}>
@@ -63,7 +63,7 @@ function renderSections(sections: any[], fieldName: string, enableAnnotations: b
     );
 }
 
-function SearchBox({ enableSearch }) {
+function SearchBox({ enableSearch, searchPosts }) {
     if (!enableSearch) {
         return null;
     }
@@ -78,7 +78,7 @@ function SearchBox({ enableSearch }) {
     } as React.CSSProperties;
     return (
         <div className="w-full mb-9" style={searchBoxStyle}>
-            <AutoCompletePosts />
+            <AutoCompletePosts posts={searchPosts} />
         </div>
     );
 }
