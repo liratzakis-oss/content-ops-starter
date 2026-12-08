@@ -8,9 +8,8 @@ excerpt: >-
   Etiam at cursus enim. Suspendisse sed augue tortor. Nunc eu magna vitae lorem
   pellentesque fermentum. Sed in facilisis dui.
 featuredImage:
-  url: >-
-    /images/img-placeholder.svg
-  altText: Case study 3
+  url: /images/editorial/case-study.webp
+  altText: Printed reports and charts laid out for review
   styles:
     self:
       borderRadius: x-large

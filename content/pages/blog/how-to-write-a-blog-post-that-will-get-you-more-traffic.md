@@ -8,8 +8,8 @@ excerpt: >-
   facere sit repellat quidem qui alias nostrum et earum enim. Cum quis sint eos
   dolor quas ad odit ipsum qui quia eius.
 featuredImage:
-  url: /images/abstract-feature2.svg
-  altText: Thumbnail
+  url: /images/editorial/blog-writing.webp
+  altText: A writer drafts an article on a laptop
   type: ImageBlock
   styles:
     self:
@@ -20,7 +20,6 @@ isDraft: false
 seo:
   metaTitle: How to Write a Blog Post That Will Get You More Traffic
   metaDescription: You can add the excerpt and main keywords of your blog post here.
-  socialImage: /images/abstract-feature2.svg
   type: Seo
 colors: bg-light-fg-dark
 styles:

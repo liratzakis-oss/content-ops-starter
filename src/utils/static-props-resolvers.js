@@ -53,7 +53,12 @@ const StaticPropsResolvers = {
         return {
             ...props,
             ...paginationData,
-            items
+            items,
+            ...(props.enableSearch && {
+                searchPosts: getAllPostsSorted(data.objects)
+                    .filter((post) => process.env.stackbitPreview || isPublished(post))
+                    .map((post) => ({ title: post.title, excerpt: post.excerpt || '', url: post.__metadata.urlPath }))
+            })
         };
     },
     PostFeedCategoryLayout: (props, data) => {

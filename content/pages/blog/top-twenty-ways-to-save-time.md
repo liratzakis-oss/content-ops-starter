@@ -7,8 +7,8 @@ excerpt: >-
   aut voluptas dolores qui aperiam laborum ut ullam consequatur ut quia
   consequatur cum inventore voluptas sed impedit asperiores!
 featuredImage:
-  url: /images/abstract-feature2.svg
-  altText: Thumbnail
+  url: /images/editorial/work-planning.webp
+  altText: A worker plans tasks at a desk with a clock
   type: ImageBlock
   styles:
     self:
@@ -16,7 +16,6 @@ featuredImage:
 seo:
   metaTitle: Top 20 Ways to Save Time at Work This Year
   metaDescription: You can add the excerpt and main keywords of your blog post here.
-  socialImage: /images/abstract-feature2.svg
   type: Seo
 colors: bg-light-fg-dark
 type: PostLayout
