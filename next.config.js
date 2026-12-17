@@ -5,6 +5,7 @@ const nextConfig = {
     env: {
         stackbitPreview: process.env.STACKBIT_PREVIEW
     },
+    i18n: { locales: ['el', 'en'], defaultLocale: 'el', localeDetection: false },
     trailingSlash: true,
     reactStrictMode: true,
     allowedDevOrigins: [
