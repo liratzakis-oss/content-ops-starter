@@ -1,3 +1,5 @@
+import privacyEnglish from './privacy-en.json';
+
 // English remains the editable source of truth; Greek is a presentation-only translation.
 const greek = {
     "Home": "Αρχική",
@@ -171,7 +173,7 @@ const greek = {
     "Search in posts...": "Αναζήτηση στα άρθρα...",
     "Form data:": "Δεδομένα φόρμας:"
 };
-const english = { "Ευέλικτες Τιμές": "Flexible Pricing" };
+const english = { "Ευέλικτες Τιμές": "Flexible Pricing", "Πολιτική Απορρήτου": "Privacy Policy", "Η πολιτική απορρήτου και επεξεργασίας προσωπικών δεδομένων του GrowExpert.": "GrowExpert’s privacy and personal data processing policy." };
 const normalize = (value) => value.trim().replace(/\s+/g, ' ').replace(/^"(.*)"$/, '$1');
 
 export function translateText(value, locale) {
@@ -191,7 +193,11 @@ export function localizeContent(value, locale, field) {
     if (typeof value === 'string') return textFields.has(field) ? translateText(value, locale) : value;
     if (Array.isArray(value)) return value.map((item) => localizeContent(item, locale, field));
     if (value && typeof value === 'object') {
-        return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, key === '__metadata' ? child : localizeContent(child, locale, key)]));
+        const localized = Object.fromEntries(Object.entries(value).map(([key, child]) => [key, key === '__metadata' ? child : localizeContent(child, locale, key)]));
+        if (locale === 'en' && value.type === 'GenericSection' && value.elementId === 'privacy-policy') {
+            localized.text = privacyEnglish;
+        }
+        return localized;
     }
     return value;
 }
