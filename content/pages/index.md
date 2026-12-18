@@ -632,6 +632,31 @@ sections:
         textAlign: center
     type: FeaturedItemsSection
   - title:
+      text: About us
+      color: text-dark
+      type: TitleBlock
+    subtitle: George Lyratzakis · Agronomist
+    text: >-
+      GrowExpert provides practical agricultural consultancy, quality management and technical support to producers and businesses, with a focus on Crete.
+    media:
+      url: /images/growexpert-signed-logo.webp
+      altText: GrowExpert logo with the signature of George Lyratzakis
+      elementId: growexpert-signed-logo
+      type: ImageBlock
+    elementId: about-growexpert
+    colors: bg-light-fg-dark
+    styles:
+      self:
+        alignItems: center
+        flexDirection: row
+        justifyContent: center
+        padding:
+          - pt-12
+          - pb-12
+          - pl-4
+          - pr-4
+    type: GenericSection
+  - title:
       text: Generic Section With A Form
       color: text-dark
       type: TitleBlock

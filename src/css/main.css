@@ -395,3 +395,19 @@
 .sb-component-header .sb-component-button:focus-visible {
     outline-color: #A2B5A0;
 }
+
+/* Use the supplied brand artwork without changing its aspect ratio. */
+.sb-component-header img[src="/images/growexpert-brand-logo.webp"],
+.sb-component-footer img[src="/images/growexpert-brand-logo.webp"] {
+    display: block;
+    width: clamp(110px, 12vw, 144px);
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+#growexpert-signed-logo {
+    display: block;
+    width: min(100%, 360px);
+    height: auto;
+    border-radius: 8px;
+}

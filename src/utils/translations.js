@@ -2,6 +2,10 @@ import privacyEnglish from './privacy-en.json';
 
 // English remains the editable source of truth; Greek is a presentation-only translation.
 const greek = {
+    "About us": "Σχετικά με εμάς",
+    "George Lyratzakis · Agronomist": "Γιώργος Λυρατζάκης · Γεωπόνος",
+    "GrowExpert provides practical agricultural consultancy, quality management and technical support to producers and businesses, with a focus on Crete.": "Η GrowExpert παρέχει πρακτική γεωπονική συμβουλευτική, υπηρεσίες διαχείρισης ποιότητας και τεχνική υποστήριξη σε παραγωγούς και επιχειρήσεις, με έμφαση στην Κρήτη.",
+    "GrowExpert logo with the signature of George Lyratzakis": "Λογότυπο GrowExpert με την υπογραφή του Γιώργου Λυρατζάκη",
     "Home": "Αρχική",
     "Services": "Υπηρεσίες",
     "Pricing": "Τιμές",
