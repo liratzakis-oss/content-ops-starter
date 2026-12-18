@@ -1,7 +1,7 @@
 {
     "logo": {
-        "url": "/images/GEORGE'S LOGO .png",
-        "altText": "Logo light",
+        "url": "/images/growexpert-brand-logo.webp",
+        "altText": "GrowExpert",
         "type": "ImageBlock",
         "styles": {
             "self": {
@@ -103,7 +103,7 @@
         },
         {
             "label": "Privacy",
-            "url": "/",
+            "url": "/privacy",
             "icon": "arrowRight",
             "iconPosition": "right",
             "style": "secondary",

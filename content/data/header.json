@@ -1,7 +1,7 @@
 {
     "logo": {
-        "url": "/images/george's logo 2.png",
-        "altText": "Growexpert",
+        "url": "/images/growexpert-brand-logo.webp",
+        "altText": "GrowExpert",
         "styles": {
             "self": {
                 "margin": [
@@ -91,6 +91,6 @@
         }
     ],
     "variant": "logo-left-primary-nav-centered",
-    "colors": "bg-light-fg-dark",
+    "colors": "bg-dark-fg-light",
     "type": "Header"
 }
