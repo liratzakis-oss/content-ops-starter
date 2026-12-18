@@ -325,3 +325,73 @@
         }
     }
 }
+
+/* GrowExpert: natural palette (preview only).
+ * Keep the existing layout and typography. Contextual foregrounds prevent
+ * the theme's inherited light/dark classes from losing contrast.
+ */
+.bg-light-fg-dark :is(.text-primary, .text-neutral),
+.bg-neutral-fg-dark :is(.text-primary, .text-neutral),
+.bg-light-fg-dark .sb-component-link-primary,
+.bg-neutral-fg-dark .sb-component-link-primary,
+.bg-light-fg-dark .sb-component-link-secondary:hover,
+.bg-neutral-fg-dark .sb-component-link-secondary:hover,
+.bg-light-fg-dark .sb-markdown a:hover,
+.bg-neutral-fg-dark .sb-markdown a:hover {
+    color: #1F3D2B;
+}
+
+/* River blue on cards and video/technology sections. */
+.bg-neutralAlt-fg-dark,
+.sb-card.bg-neutralAlt-fg-dark,
+.sb-component-generic-section:has(.sb-component-video-block) {
+    background-color: #4C6A73;
+    color: #FFFFFF;
+}
+.bg-neutralAlt-fg-dark :is(.text-dark, .text-light, .text-neutral, .text-primary),
+.sb-component-generic-section:has(.sb-component-video-block) :is(.text-dark, .text-light, .text-neutral, .text-primary),
+.bg-neutralAlt-fg-dark .sb-component-link-primary,
+.sb-component-generic-section:has(.sb-component-video-block) .sb-component-link-primary,
+.bg-neutralAlt-fg-dark .sb-component-link-secondary:hover,
+.sb-component-generic-section:has(.sb-component-video-block) .sb-component-link-secondary:hover,
+.bg-neutralAlt-fg-dark .sb-markdown a:hover,
+.sb-component-generic-section:has(.sb-component-video-block) .sb-markdown a:hover {
+    color: #FFFFFF;
+}
+.bg-neutralAlt-fg-dark .sb-component-button-secondary,
+.sb-component-generic-section:has(.sb-component-video-block) .sb-component-button-secondary {
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+}
+
+/* Forest and earth surfaces: light, readable navigation and headings. */
+.bg-dark-fg-light :is(.text-dark, .text-primary),
+.bg-dark-fg-light .sb-component-link-primary,
+.bg-dark-fg-light .sb-component-link-secondary:hover,
+.bg-dark-fg-light .sb-markdown a:hover {
+    color: #DCC8A3;
+}
+.sb-component-footer.bg-dark-fg-light {
+    background-color: #5A4A3A;
+    color: #DCC8A3;
+}
+
+/* Olive buttons: a slightly deeper moss shade for white-label contrast;
+ * the exact moss from the reference remains in the theme token and accents.
+ */
+.bg-light-fg-dark .sb-component-button-primary,
+.bg-neutral-fg-dark .sb-component-button-primary,
+.bg-dark-fg-light .sb-component-button-primary,
+.bg-neutralAlt-fg-dark .sb-component-button-primary,
+.sb-component-generic-section:has(.sb-component-video-block) .sb-component-button-primary {
+    background-color: #63764A;
+    border-color: #63764A;
+    color: #FFFFFF;
+}
+.sb-component-header .sb-component-link-secondary:hover {
+    color: #A2B5A0;
+}
+.sb-component-header .sb-component-link:focus-visible,
+.sb-component-header .sb-component-button:focus-visible {
+    outline-color: #A2B5A0;
+}

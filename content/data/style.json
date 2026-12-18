@@ -1,9 +1,9 @@
 {
-    "light": "#1a3328",
-    "dark": "#2FA36B",
-    "neutral": "#7FE3B2",
-    "neutralAlt": "#2c5360",
-    "primary": "#fafafa",
+    "light": "#DCC8A3",
+    "dark": "#1F3D2B",
+    "neutral": "#A2B5A0",
+    "neutralAlt": "#4C6A73",
+    "primary": "#6B7F4E",
     "fontBody": "sans",
     "fontHeadlines": "sans",
     "h1": {
