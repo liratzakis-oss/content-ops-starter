@@ -205,3 +205,22 @@ export function localizeContent(value, locale, field) {
     }
     return value;
 }
+
+// Static export cannot use Next.js i18n routing, so English lives under /en/.
+export function localeFromPath(pathname) {
+    return pathname === '/en' || pathname?.startsWith('/en/') ? 'en' : 'el';
+}
+
+export function localizeHref(href, locale) {
+    if (
+        locale !== 'en' ||
+        typeof href !== 'string' ||
+        !href.startsWith('/') ||
+        href.startsWith('//') ||
+        href === '/en' ||
+        href.startsWith('/en/')
+    ) {
+        return href;
+    }
+    return href === '/' ? '/en/' : `/en${href}`;
+}
