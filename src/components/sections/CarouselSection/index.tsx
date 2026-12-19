@@ -1,3 +1,4 @@
+import { useRouter } from 'next/router';
 import * as React from 'react';
 import classNames from 'classnames';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -82,6 +83,7 @@ function CarouselVariants(props) {
 }
 
 function CarouselWithNavigation({ items = [], hasTopMargin, hasSectionTitle, hasAnnotations }) {
+    const isGreek = useRouter().locale === 'el';
     const FeaturedItem = getComponent('FeaturedItem');
     const [swiperRef, setSwiperRef] = React.useState<SwiperClass>();
 
@@ -99,7 +101,7 @@ function CarouselWithNavigation({ items = [], hasTopMargin, hasSectionTitle, has
             <div className={classNames('sb-carousel-nav', items.length > 1 ? 'flex justify-center mt-8 xl:mt-0' : 'hidden')}>
                 <button
                     className="inline-flex items-center justify-center w-10 h-10 mx-2 rounded-full cursor-pointer sb-carousel-prev xl:absolute xl:left-0 xl:top-1/2 xl:-translate-y-1/2 xl:z-50"
-                    aria-label="Previous"
+                    aria-label={isGreek ? 'Προηγούμενο' : 'Previous'}
                     onClick={() => {
                         swiperRef?.slidePrev();
                     }}
@@ -108,7 +110,7 @@ function CarouselWithNavigation({ items = [], hasTopMargin, hasSectionTitle, has
                 </button>
                 <button
                     className="inline-flex items-center justify-center w-10 h-10 mx-2 rounded-full cursor-pointer sb-carousel-next xl:absolute xl:right-0 xl:top-1/2 xl:-translate-y-1/2 xl:z-50"
-                    aria-label="Next"
+                    aria-label={isGreek ? 'Επόμενο' : 'Next'}
                     onClick={() => {
                         swiperRef?.slideNext();
                     }}
@@ -121,6 +123,7 @@ function CarouselWithNavigation({ items = [], hasTopMargin, hasSectionTitle, has
 }
 
 function CarouselMultipleWithNavigation({ items = [], hasTopMargin, hasSectionTitle, hasAnnotations }) {
+    const isGreek = useRouter().locale === 'el';
     const FeaturedItem = getComponent('FeaturedItem');
     const [swiperRef, setSwiperRef] = React.useState<SwiperClass>();
     const itemsTotal = items.length;
@@ -150,7 +153,7 @@ function CarouselMultipleWithNavigation({ items = [], hasTopMargin, hasSectionTi
             <div className={classNames('sb-carousel-nav', itemsTotal > 1 ? 'flex justify-center gap-4 mt-8' : 'hidden')}>
                 <button
                     className="inline-flex items-center justify-center w-10 h-10 rounded-full cursor-pointer sb-carousel-prev"
-                    aria-label="Previous"
+                    aria-label={isGreek ? 'Προηγούμενο' : 'Previous'}
                     onClick={() => {
                         swiperRef?.slidePrev();
                     }}
@@ -159,7 +162,7 @@ function CarouselMultipleWithNavigation({ items = [], hasTopMargin, hasSectionTi
                 </button>
                 <button
                     className="inline-flex items-center justify-center w-10 h-10 rounded-full cursor-pointer sb-carousel-next"
-                    aria-label="Next"
+                    aria-label={isGreek ? 'Επόμενο' : 'Next'}
                     onClick={() => {
                         swiperRef?.slideNext();
                     }}

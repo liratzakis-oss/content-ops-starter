@@ -6,8 +6,13 @@ import { resolveStaticProps } from '../utils/static-props-resolvers';
 import { resolveStaticPaths } from '../utils/static-paths-resolvers';
 import { seoGenerateTitle, seoGenerateMetaTags, seoGenerateMetaDescription } from '../utils/seo-utils';
 
+function localizedUrl(path, locale) {
+    const suffix = path.endsWith('/') ? path : path + '/';
+    return `https://growexpert.gr${locale === 'en' ? '/en' : ''}${suffix}`;
+}
+
 function Page(props) {
-    const { page, site } = props;
+    const { page, site, locale, path } = props;
     const { modelName } = page.__metadata;
     if (!modelName) {
         throw new Error(`page has no type, page '${props.path}'`);
@@ -23,6 +28,10 @@ function Page(props) {
         <>
             <Head>
                 <title>{title}</title>
+                <link rel="canonical" href={localizedUrl(path, locale)} />
+                <link rel="alternate" hrefLang="el" href={localizedUrl(path, 'el')} />
+                <link rel="alternate" hrefLang="en" href={localizedUrl(path, 'en')} />
+                <link rel="alternate" hrefLang="x-default" href={localizedUrl(path, 'el')} />
                 {metaDescription && <meta name="description" content={metaDescription} />}
                 {metaTags.map((metaTag) => {
                     if (metaTag.format === 'property') {
@@ -39,17 +48,22 @@ function Page(props) {
     );
 }
 
-export function getStaticPaths() {
+export function getStaticPaths({ locales }) {
     const data = allContent();
     const paths = resolveStaticPaths(data);
-    return { paths, fallback: false };
+    return {
+        paths: locales.flatMap((locale) =>
+            paths.map((path) => ({ params: { slug: path.split('/').filter(Boolean) }, locale }))
+        ),
+        fallback: false
+    };
 }
 
-export async function getStaticProps({ params }) {
-    const data = allContent();
+export async function getStaticProps({ params, locale }) {
+    const data = allContent(locale);
     const urlPath = '/' + (params.slug || []).join('/');
     const props = await resolveStaticProps(urlPath, data);
-    return { props };
+    return { props: { ...props, locale, path: urlPath } };
 }
 
 export default Page;

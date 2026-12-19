@@ -7,8 +7,8 @@ excerpt: >-
   facere sit repellat quidem qui alias nostrum et earum enim. Cum quis sint eos
   dolor quas ad odit ipsum qui quia eius.
 featuredImage:
-  url: /images/abstract-feature1.svg
-  altText: Thumbnail
+  url: /images/editorial/startup-planning.webp
+  altText: Founders planning at a whiteboard
   type: ImageBlock
   styles:
     self:
@@ -19,7 +19,6 @@ isDraft: false
 seo:
   metaTitle: 5 Tips for Starting a Startup
   metaDescription: You can add the excerpt and main keywords of your blog post here.
-  socialImage: /images/abstract-feature1.svg
   type: Seo
 colors: bg-light-fg-dark
 styles:

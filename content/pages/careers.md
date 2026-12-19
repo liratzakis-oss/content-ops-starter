@@ -23,6 +23,13 @@ sections:
         iconPosition: right
         style: primary
         type: Button
+    media:
+      url: /images/editorial/team-collaboration.webp
+      altText: Colleagues working around a table
+      type: ImageBlock
+      styles:
+        self:
+          borderRadius: large
     colors: bg-neutral-fg-dark
     styles:
       self:

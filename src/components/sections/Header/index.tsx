@@ -11,6 +11,9 @@ import CloseIcon from '../../svgs/close';
 import MenuIcon from '../../svgs/menu';
 
 export default function Header(props) {
+    const { asPath, locale } = useRouter();
+    const isGreek = locale === 'el';
+    const otherLocale = isGreek ? 'en' : 'el';
     const { colors = 'bg-light-fg-dark', styles = {}, enableAnnotations } = props;
     return (
         <header
@@ -26,11 +29,22 @@ export default function Header(props) {
             )}
             {...(enableAnnotations && { 'data-sb-object-id': props?.__metadata?.id })}
         >
-            <div className="mx-auto max-w-7xl">
+            <div className="mx-auto flex max-w-7xl items-center gap-3">
                 <Link href="#main" className="sr-only">
-                    Skip to main content
+                    {isGreek ? 'Μετάβαση στο κύριο περιεχόμενο' : 'Skip to main content'}
                 </Link>
-                <HeaderVariants {...props} />
+                <div className="min-w-0 flex-1">
+                    <HeaderVariants {...props} />
+                </div>
+                <Link
+                    href={asPath}
+                    locale={otherLocale}
+                    hrefLang={otherLocale}
+                    lang={otherLocale}
+                    className="shrink-0 rounded border border-current px-2 py-1 text-sm font-medium"
+                >
+                    {isGreek ? 'English' : 'Ελληνικά'}
+                </Link>
             </div>
         </header>
     );
@@ -187,6 +201,8 @@ function MobileMenu(props) {
     const { title, logo, primaryLinks = [], secondaryLinks = [], colors = 'bg-light-fg-dark', styles = {}, enableAnnotations } = props;
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const router = useRouter();
+    const openMenuLabel = router.locale === 'el' ? 'Άνοιγμα μενού' : 'Open Menu';
+    const closeMenuLabel = router.locale === 'el' ? 'Κλείσιμο μενού' : 'Close Menu';
 
     const openMobileMenu = () => {
         setIsMenuOpen(true);
@@ -212,15 +228,15 @@ function MobileMenu(props) {
 
     return (
         <div className="ml-auto lg:hidden">
-            <button aria-label="Open Menu" title="Open Menu" className="p-2 -mr-1 focus:outline-none" onClick={openMobileMenu}>
-                <span className="sr-only">Open Menu</span>
+            <button aria-label={openMenuLabel} title={openMenuLabel} className="p-2 -mr-1 focus:outline-none" onClick={openMobileMenu}>
+                <span className="sr-only">{openMenuLabel}</span>
                 <MenuIcon className="w-6 h-6 fill-current" />
             </button>
             <div className={classNames(colors, 'fixed', 'inset-0', styles?.self?.padding ?? 'p-4', 'overflow-y-auto', 'z-10', isMenuOpen ? 'block' : 'hidden')}>
                 <div className="flex flex-col min-h-full">
                     <div className="flex items-center justify-between mb-10">
                         {(title || logo?.url) && <SiteLogoLink title={title} logo={logo} enableAnnotations={enableAnnotations} />}
-                        <button aria-label="Close Menu" title="Close Menu" className="p-2 -mr-1 focus:outline-none" onClick={closeMobileMenu}>
+                        <button aria-label={closeMenuLabel} title={closeMenuLabel} className="p-2 -mr-1 focus:outline-none" onClick={closeMobileMenu}>
                             <CloseIcon className="w-6 h-6 fill-current" />
                         </button>
                     </div>

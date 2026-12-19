@@ -1,11 +1,13 @@
 import * as React from 'react';
 import classNames from 'classnames';
+import { useRouter } from 'next/router';
 
 import { getComponent } from '../../components-registry';
 import { mapStylesToClassNames as mapStyles } from '../../../utils/map-styles-to-class-names';
 import SubmitButtonFormControl from './SubmitButtonFormControl';
 
 export default function FormBlock(props) {
+    const isGreek = useRouter().locale === 'el';
     const formRef = React.createRef<HTMLFormElement>();
     const { fields = [], elementId, submitButton, className, styles = {}, 'data-sb-field-path': fieldPath } = props;
 
@@ -18,7 +20,7 @@ export default function FormBlock(props) {
 
         const data = new FormData(formRef.current);
         const value = Object.fromEntries(data.entries());
-        alert(`Form data: ${JSON.stringify(value)}`);
+        alert(`${isGreek ? 'Στοιχεία φόρμας' : 'Form data'}: ${JSON.stringify(value)}`);
     }
 
     return (

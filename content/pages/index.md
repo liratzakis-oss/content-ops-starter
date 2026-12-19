@@ -4,32 +4,27 @@ slug: /
 sections:
   - type: GenericSection
     title:
-      text: Unblock your team, boost your time to production
+      text: Precision agriculture for Cretan growers
       color: text-neutral
       type: TitleBlock
     subtitle: ''
-    text: >+
-
-      We help you remove obstacles by providing clear guidance, practical
-      strategies, and data-driven solutions tailored to your crops, land, and
-      people. By aligning agronomic expertise with efficient workflows, we help
-      your team focus on what matters most—making confident decisions faster,
-      improving field execution, and turning plans into productive results
-      without delays.
-
+    text: >-
+      Turn field observations and crop data into practical decisions. GrowExpert
+      combines agronomic guidance with precision agriculture to help growers
+      plan irrigation, monitor crop conditions, and prioritize fieldwork.
     actions:
-      - label: Get started
+      - label: Talk to us
         altText: ''
-        url: /
+        url: /#contact-form
         showIcon: false
         icon: arrowRight
         iconPosition: right
         style: secondary
         elementId: ''
         type: Button
-      - label: See Tutorials
+      - label: Explore precision agriculture
         altText: ''
-        url: /
+        url: /#precision-agriculture
         showIcon: true
         icon: arrowRight
         iconPosition: right
@@ -37,8 +32,8 @@ sections:
         elementId: ''
         type: Link
     media:
-      url: /images/waqar-mujahid-NU_s4KI_zME-unsplash.jpg
-      altText: Unblock your team boost your time to production preview
+      url: /images/editorial/precision-agriculture.webp
+      altText: An agronomist checks a field map as a drone surveys an olive grove
       elementId: ''
       type: ImageBlock
     badge:
@@ -56,6 +51,41 @@ sections:
           - pl-16
           - pb-16
           - pr-16
+  - title:
+      text: Field data for day-to-day decisions
+      color: text-dark
+      styles:
+        self:
+          textAlign: center
+      type: TitleBlock
+    subtitle: Mapping, soil moisture, and crop monitoring
+    text: >-
+      Field maps show where conditions vary within a plot. Soil moisture
+      readings and crop observations help you decide when to irrigate and which
+      areas need a closer look.
+    media:
+      url: /images/editorial/field-advice.webp
+      altText: An agronomist and a grower review notes in an olive grove
+      type: ImageBlock
+      styles:
+        self:
+          borderRadius: large
+    elementId: precision-agriculture
+    badge:
+      label: Precision agriculture
+      color: text-primary
+      styles:
+        self:
+          textAlign: center
+      type: Badge
+    colors: bg-light-fg-dark
+    styles:
+      self:
+        flexDirection: col
+        justifyContent: center
+      subtitle:
+        textAlign: center
+    type: GenericSection
   - type: FeaturedItemsSection
     title:
       text: Key Benefits
@@ -215,58 +245,6 @@ sections:
           - pr-7
     type: DividerSection
   - title:
-      text: Grow your business 10x faster
-      color: text-dark
-      styles:
-        self:
-          textAlign: center
-      type: TitleBlock
-    subtitle: Act at the right time
-    text: >+
-
-      Grow your business 10× faster with expert agricultural consulting designed
-      for real production environments. By combining agronomic knowledge,
-      process optimization, and on-field support, we help Cretan producers
-      streamline operations, reduce wasted time, and scale their businesses with
-      confidence and long-term sustainability.
-
-    media:
-      title: Title of the video
-      url: >-
-        file:///C:/Users/lirat/OneDrive/Desktop/GROEXPERT/SITE/%CE%A6%CF%89%CF%84%CE%BF%CE%B3%CF%81%CE%B1%CF%86%CE%AF%CE%B5%CF%82/istockphoto-1272437058-640_adpp_is.mp4
-      controls: false
-      aspectRatio: '16:9'
-      styles:
-        self:
-          padding:
-            - pt-2
-            - pb-2
-            - pl-2
-            - pr-2
-          borderColor: border-dark
-          borderStyle: solid
-          borderWidth: 1
-          borderRadius: large
-      type: VideoBlock
-      autoplay: true
-      loop: true
-      muted: true
-    badge:
-      label: Key Benefits
-      color: text-primary
-      styles:
-        self:
-          textAlign: center
-      type: Badge
-    colors: bg-light-fg-dark
-    styles:
-      self:
-        flexDirection: col
-        justifyContent: center
-      subtitle:
-        textAlign: center
-    type: GenericSection
-  - title:
       text: Social Media Management
       color: text-dark
       type: TitleBlock
@@ -289,8 +267,8 @@ sections:
         style: primary
         type: Link
     media:
-      url: /images/scott-graham-5fNmWej4tAA-unsplash.jpg
-      altText: Fun feature preview
+      url: /images/editorial/social-media.webp
+      altText: A laptop and phone used to plan social media posts
       type: ImageBlock
     badge:
       label: This is a badge
@@ -324,8 +302,8 @@ sections:
         style: primary
         type: Link
     media:
-      url: /images/scott-graham-5fNmWej4tAA-unsplash.jpg
-      altText: Dope design preview
+      url: /images/editorial/business-consulting.webp
+      altText: Small-business owners review charts with an adviser
       type: ImageBlock
     badge:
       label: This is a badge
@@ -554,8 +532,8 @@ sections:
         text: |
           Follow the tutorial to build your first Netlify Create site.
         image:
-          url: /images/abstract-feature1.svg
-          altText: Placeholder Image
+          url: /images/editorial/design-system.webp
+          altText: Interface components and color swatches
           styles:
             self:
               borderRadius: x-large
@@ -577,8 +555,8 @@ sections:
         text: |
           Follow the tutorial to build your first awesome Netlify Create site.
         image:
-          url: /images/abstract-feature2.svg
-          altText: Placeholder image
+          url: /images/editorial/site-tutorial.webp
+          altText: Hands working on a website with a laptop
           styles:
             self:
               borderRadius: x-large
@@ -601,8 +579,8 @@ sections:
           Learn from the tutorial and build your first awesome Netlify Create
           site.
         image:
-          url: /images/abstract-feature1.svg
-          altText: Placeholder image
+          url: /images/editorial/website-editor.webp
+          altText: A website layout being edited on a computer
           styles:
             self:
               borderRadius: x-large
@@ -691,9 +669,12 @@ sections:
     colors: bg-light-fg-dark
     type: GenericSection
 seo:
-  metaTitle: Home - Demo site
-  metaDescription: This demo site is built with Netlify Create.
-  socialImage: /images/main-hero.jpg
+  metaTitle: GrowExpert | Precision Agriculture
+  addTitleSuffix: false
+  metaDescription: >-
+    Precision agriculture and agronomic guidance for growers in Crete. Use field
+    data to plan irrigation and monitor your crops.
+  socialImage: /images/editorial/precision-agriculture.webp
   type: Seo
 type: PageLayout
 ---

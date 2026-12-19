@@ -5,12 +5,13 @@ import Markdown from 'markdown-to-jsx';
 import { getBaseLayoutComponent } from '../../../utils/base-layout';
 import { getComponent } from '../../components-registry';
 import Link from '../../atoms/Link';
+import ImageBlock from '../../blocks/ImageBlock';
 
 export default function PostLayout(props) {
     const { page, site } = props;
     const BaseLayout = getBaseLayoutComponent(page.baseLayout, site.baseLayout);
     const { enableAnnotations = true } = site;
-    const { title, date, author, markdown_content, bottomSections = [] } = page;
+    const { title, date, author, featuredImage, markdown_content, bottomSections = [] } = page;
     const dateTimeAttr = dayjs(date).format('YYYY-MM-DD HH:mm:ss');
     const formattedDate = dayjs(date).format('YYYY-MM-DD');
 
@@ -33,6 +34,14 @@ export default function PostLayout(props) {
                                 )}
                             </div>
                         </header>
+                        {featuredImage?.url && (
+                            <ImageBlock
+                                {...featuredImage}
+                                className="mx-auto mb-10 max-w-3xl"
+                                imageClassName="aspect-video w-full object-cover"
+                                {...(enableAnnotations && { 'data-sb-field-path': 'featuredImage' })}
+                            />
+                        )}
                         {markdown_content && (
                             <Markdown
                                 options={{ forceBlock: true }}

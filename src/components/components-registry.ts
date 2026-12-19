@@ -9,6 +9,8 @@ import { ComponentType } from 'react';
  * is bundled only when used.
  */
 
+export function getComponent(key: 'AutoCompletePosts'): typeof components.AutoCompletePosts;
+export function getComponent(key: string): ComponentType;
 export function getComponent(key: string): ComponentType {
     return components[key];
 }
@@ -31,7 +33,7 @@ export function getComponent(key: string): ComponentType {
  *     return <Section {...section} />;
  */
 const components = {
-    AutoCompletePosts: dynamic(() => import('./blocks/SearchBlock/AutoCompletePosts')),
+    AutoCompletePosts: dynamic<{ posts?: { title: string; excerpt: string; url: string }[] }>(() => import('./blocks/SearchBlock/AutoCompletePosts')),
     CarouselSection: dynamic(() => import('./sections/CarouselSection')),
     CheckboxFormControl: dynamic(() => import('./blocks/FormBlock/CheckboxFormControl')),
     DividerSection: dynamic(() => import('./sections/DividerSection')),
