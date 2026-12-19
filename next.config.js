@@ -8,6 +8,8 @@ const nextConfig = {
     i18n: { locales: ['el', 'en'], defaultLocale: 'el', localeDetection: false },
     trailingSlash: true,
     reactStrictMode: true,
+    output: 'export',
+    images: { unoptimized: true },
     allowedDevOrigins: [
         '192.168.1.84'
     ]
