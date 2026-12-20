@@ -47,14 +47,12 @@ function Page(props) {
 export function getStaticPaths() {
     const data = allContent();
     const paths = resolveStaticPaths(data);
-    return { paths: paths.flatMap((path) => ['el', 'en'].map((locale) => ({
-        params: { slug: path.split('/').filter(Boolean) }, locale
-    }))), fallback: false };
+    return { paths: paths.flatMap((path) => [{ params: { slug: path.split('/').filter(Boolean) } }, { params: { slug: ['en', ...path.split('/').filter(Boolean)] } }]), fallback: false };
 }
 
-export async function getStaticProps({ params, locale = 'el' }) {
+export async function getStaticProps({ params }) {
     const data = allContent();
-    const urlPath = '/' + (params.slug || []).join('/');
+    const slug = params.slug || []; const locale = slug[0] === 'en' ? 'en' : 'el'; const urlPath = '/' + (locale === 'en' ? slug.slice(1) : slug).join('/');
     const props = await resolveStaticProps(urlPath, data);
     return { props: { ...localizeContent(props, locale), locale, localizedPath: urlPath === '/' ? '/' : urlPath.replace(/\/$/, '') + '/' } };
 }
