@@ -1,5 +1,5 @@
 import { useRouter } from 'next/router';
-import { translateText } from '../../../utils/translations';
+import { translateText, localeFromPath } from '../../../utils/translations';
 import * as React from 'react';
 import { ALGOLIA_APP_ID, ALGOLIA_SEARCH_API_KEY, buildIndexName } from '../../../utils/indexer/consts';
 import algoliasearch from 'algoliasearch';
@@ -10,7 +10,7 @@ import BaseAutoComplete from './BaseAutoComplete';
 const searchClient = algoliasearch(ALGOLIA_APP_ID, ALGOLIA_SEARCH_API_KEY);
 
 export default function AutoCompletePosts() {
-    const { locale } = useRouter();
+    const locale = localeFromPath(useRouter().asPath);
     const localizedUrl = (url) => {
         if (typeof url !== 'string') return url;
         return url.startsWith('/') && !url.startsWith('//') && locale === 'en' ? '/en' + url : url;
