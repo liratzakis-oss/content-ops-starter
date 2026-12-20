@@ -5,7 +5,7 @@ const nextConfig = {
     env: {
         stackbitPreview: process.env.STACKBIT_PREVIEW
     },
-    i18n: { locales: ['el', 'en'], defaultLocale: 'el', localeDetection: false },
+    // No i18n routing: it is incompatible with output: 'export'. English is generated under /en/.
     trailingSlash: true,
     reactStrictMode: true,
     output: 'export',
