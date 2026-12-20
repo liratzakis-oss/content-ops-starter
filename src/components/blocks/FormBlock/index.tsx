@@ -1,5 +1,5 @@
 import { useRouter } from 'next/router';
-import { translateText } from '../../../utils/translations';
+import { translateText, localeFromPath } from '../../../utils/translations';
 import * as React from 'react';
 import classNames from 'classnames';
 
@@ -9,7 +9,7 @@ import SubmitButtonFormControl from './SubmitButtonFormControl';
 
 export default function FormBlock(props) {
     const formRef = React.createRef<HTMLFormElement>();
-    const { locale } = useRouter();
+    const locale = localeFromPath(useRouter().asPath);
     const { fields = [], elementId, submitButton, className, styles = {}, 'data-sb-field-path': fieldPath } = props;
 
     if (fields.length === 0) {
