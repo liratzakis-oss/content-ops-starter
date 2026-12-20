@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import classNames from 'classnames';
 import NextLink from 'next/link';
-import { translateText } from '../../../utils/translations';
+import { translateText, localeFromPath, localizeHref } from '../../../utils/translations';
 
 import { mapStylesToClassNames as mapStyles } from '../../../utils/map-styles-to-class-names';
 import { Link, Action } from '../../atoms';
@@ -14,7 +14,7 @@ import MenuIcon from '../../svgs/menu';
 
 export default function Header(props) {
     const { colors = 'bg-light-fg-dark', styles = {}, enableAnnotations } = props;
-    const { locale } = useRouter();
+    const locale = localeFromPath(useRouter().asPath);
     return (
         <header
             className={classNames(
@@ -394,11 +394,11 @@ function ListOfSubNavLinks({ links = [], hasAnnotations, inMobileMenu = false })
 
 function LanguageSwitch({ mobile = false }) {
     const router = useRouter();
-    const isEnglish = router.locale === 'en';
-    const target = isEnglish ? 'el' : 'en';
+    const isEnglish = localeFromPath(router.asPath) === 'en';
+    const target = isEnglish ? 'el' : 'en'; const targetPath = isEnglish ? router.asPath.replace(/^\/en(?=\/|$)/, '') || '/' : localizeHref(router.asPath, 'en');
     return (
         <li className={classNames('whitespace-nowrap', mobile ? 'border-t py-3' : 'py-2')}>
-            <NextLink href={router.asPath} locale={target} hrefLang={target} lang={target}
+            <NextLink href={targetPath} hrefLang={target} lang={target}
                 className="sb-component sb-component-block sb-component-link sb-component-link-secondary text-sm"
                 aria-label={isEnglish ? 'Ελληνικά' : 'English'}>
                 {isEnglish ? 'EL' : 'EN'}
