@@ -2,6 +2,8 @@ import * as React from 'react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import classNames from 'classnames';
+import NextLink from 'next/link';
+import { translateText, localeFromPath, localizeHref } from '../../../utils/translations';
 
 import { mapStylesToClassNames as mapStyles } from '../../../utils/map-styles-to-class-names';
 import { Link, Action } from '../../atoms';
@@ -12,6 +14,7 @@ import MenuIcon from '../../svgs/menu';
 
 export default function Header(props) {
     const { colors = 'bg-light-fg-dark', styles = {}, enableAnnotations } = props;
+    const locale = localeFromPath(useRouter().asPath);
     return (
         <header
             className={classNames(
@@ -28,7 +31,7 @@ export default function Header(props) {
         >
             <div className="mx-auto max-w-7xl">
                 <Link href="#main" className="sr-only">
-                    Skip to main content
+                    {translateText('Skip to main content', locale)}
                 </Link>
                 <HeaderVariants {...props} />
             </div>
@@ -69,6 +72,7 @@ function HeaderLogoLeftPrimaryLeft(props) {
             {secondaryLinks.length > 0 && (
                 <ul className="hidden ml-auto gap-x-2.5 lg:flex lg:items-center" {...(enableAnnotations && { 'data-sb-field-path': 'secondaryLinks' })}>
                     <ListOfLinks links={secondaryLinks} enableAnnotations={enableAnnotations} />
+                    <LanguageSwitch />
                 </ul>
             )}
             {(primaryLinks.length > 0 || secondaryLinks.length > 0) && <MobileMenu {...props} />}
@@ -96,6 +100,7 @@ function HeaderLogoLeftPrimaryCentered(props) {
             {secondaryLinks.length > 0 && (
                 <ul className="hidden lg:flex lg:items-center ml-auto gap-x-2.5" {...(enableAnnotations && { 'data-sb-field-path': 'secondaryLinks' })}>
                     <ListOfLinks links={secondaryLinks} enableAnnotations={enableAnnotations} />
+                    <LanguageSwitch />
                 </ul>
             )}
             {(primaryLinks.length > 0 || secondaryLinks.length > 0) && <MobileMenu {...props} />}
@@ -123,6 +128,7 @@ function HeaderLogoLeftPrimaryRight(props) {
                     {...(enableAnnotations && { 'data-sb-field-path': 'secondaryLinks' })}
                 >
                     <ListOfLinks links={secondaryLinks} enableAnnotations={enableAnnotations} />
+                    <LanguageSwitch />
                 </ul>
             )}
             {(primaryLinks.length > 0 || secondaryLinks.length > 0) && <MobileMenu {...props} />}
@@ -147,6 +153,7 @@ function HeaderLogoCenteredPrimaryLeft(props) {
             {secondaryLinks.length > 0 && (
                 <ul className="hidden lg:flex lg:items-center ml-auto gap-x-2.5" {...(enableAnnotations && { 'data-sb-field-path': 'secondaryLinks' })}>
                     <ListOfLinks links={secondaryLinks} enableAnnotations={enableAnnotations} />
+                    <LanguageSwitch />
                 </ul>
             )}
             {(primaryLinks.length > 0 || secondaryLinks.length > 0) && <MobileMenu {...props} />}
@@ -167,6 +174,7 @@ function HeaderLogoCenteredPrimaryCentered(props) {
                 {secondaryLinks.length > 0 && (
                     <ul className="hidden lg:flex lg:items-center gap-x-2.5 ml-auto" {...(enableAnnotations && { 'data-sb-field-path': 'secondaryLinks' })}>
                         <ListOfLinks links={secondaryLinks} enableAnnotations={enableAnnotations} />
+                    <LanguageSwitch />
                     </ul>
                 )}
                 {(primaryLinks.length > 0 || secondaryLinks.length > 0) && <MobileMenu {...props} />}
@@ -212,15 +220,15 @@ function MobileMenu(props) {
 
     return (
         <div className="ml-auto lg:hidden">
-            <button aria-label="Open Menu" title="Open Menu" className="p-2 -mr-1 focus:outline-none" onClick={openMobileMenu}>
-                <span className="sr-only">Open Menu</span>
+            <button aria-label={translateText('Open Menu', router.locale)} title={translateText('Open Menu', router.locale)} className="p-2 -mr-1 focus:outline-none" onClick={openMobileMenu}>
+                <span className="sr-only">{translateText('Open Menu', router.locale)}</span>
                 <MenuIcon className="w-6 h-6 fill-current" />
             </button>
             <div className={classNames(colors, 'fixed', 'inset-0', styles?.self?.padding ?? 'p-4', 'overflow-y-auto', 'z-10', isMenuOpen ? 'block' : 'hidden')}>
                 <div className="flex flex-col min-h-full">
                     <div className="flex items-center justify-between mb-10">
                         {(title || logo?.url) && <SiteLogoLink title={title} logo={logo} enableAnnotations={enableAnnotations} />}
-                        <button aria-label="Close Menu" title="Close Menu" className="p-2 -mr-1 focus:outline-none" onClick={closeMobileMenu}>
+                        <button aria-label={translateText('Close Menu', router.locale)} title={translateText('Close Menu', router.locale)} className="p-2 -mr-1 focus:outline-none" onClick={closeMobileMenu}>
                             <CloseIcon className="w-6 h-6 fill-current" />
                         </button>
                     </div>
@@ -232,6 +240,7 @@ function MobileMenu(props) {
                     {secondaryLinks.length > 0 && (
                         <ul {...(enableAnnotations && { 'data-sb-field-path': 'secondaryLinks' })}>
                             <ListOfLinks links={secondaryLinks} enableAnnotations={enableAnnotations} inMobileMenu />
+                            <LanguageSwitch mobile />
                         </ul>
                     )}
                 </div>
@@ -380,5 +389,20 @@ function ListOfSubNavLinks({ links = [], hasAnnotations, inMobileMenu = false })
                 </li>
             ))}
         </>
+    );
+}
+
+function LanguageSwitch({ mobile = false }) {
+    const router = useRouter();
+    const isEnglish = localeFromPath(router.asPath) === 'en';
+    const target = isEnglish ? 'el' : 'en'; const targetPath = isEnglish ? router.asPath.replace(/^\/en(?=\/|$)/, '') || '/' : localizeHref(router.asPath, 'en');
+    return (
+        <li className={classNames('whitespace-nowrap', mobile ? 'border-t py-3' : 'py-2')}>
+            <NextLink href={targetPath} hrefLang={target} lang={target}
+                className="sb-component sb-component-block sb-component-link sb-component-link-secondary text-sm"
+                aria-label={isEnglish ? 'Ελληνικά' : 'English'}>
+                {isEnglish ? 'EL' : 'EN'}
+            </NextLink>
+        </li>
     );
 }
