@@ -1,5 +1,5 @@
 import { useRouter } from 'next/router';
-import { translateText } from '../../../utils/translations';
+import { translateText, localeFromPath } from '../../../utils/translations';
 import * as React from 'react';
 import classNames from 'classnames';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -84,7 +84,7 @@ function CarouselVariants(props) {
 }
 
 function CarouselWithNavigation({ items = [], hasTopMargin, hasSectionTitle, hasAnnotations }) {
-    const { locale } = useRouter();
+    const locale = localeFromPath(useRouter().asPath);
     const FeaturedItem = getComponent('FeaturedItem');
     const [swiperRef, setSwiperRef] = React.useState<SwiperClass>();
 
@@ -124,7 +124,7 @@ function CarouselWithNavigation({ items = [], hasTopMargin, hasSectionTitle, has
 }
 
 function CarouselMultipleWithNavigation({ items = [], hasTopMargin, hasSectionTitle, hasAnnotations }) {
-    const { locale } = useRouter();
+    const locale = localeFromPath(useRouter().asPath);
     const FeaturedItem = getComponent('FeaturedItem');
     const [swiperRef, setSwiperRef] = React.useState<SwiperClass>();
     const itemsTotal = items.length;
