@@ -12,6 +12,33 @@ export default function FormBlock(props) {
     const locale = localeFromPath(useRouter().asPath);
     const { fields = [], elementId, submitButton, className, styles = {}, 'data-sb-field-path': fieldPath } = props;
 
+    // The contact form is managed by Zoho Forms and delivers to GrowExpert's mailbox.
+    if (elementId === 'contact-form') {
+        return (
+            <div
+                id={elementId}
+                className={classNames('sb-component', 'sb-component-block', 'sb-component-form-block', 'w-full', className)}
+                data-sb-field-path={fieldPath}
+            >
+                <iframe
+                    title={locale === 'en' ? 'Contact GrowExpert' : 'Επικοινωνία με το GrowExpert'}
+                    src="https://forms.zohopublic.eu/infogrowe1/form/SimpleContactUs/formperma/RPi88FImiGQRx0_HWxDcyuZM230XFsFDWlB8ADEfVpg"
+                    loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    style={{ display: 'block', width: '100%', height: '720px', border: 0 }}
+                />
+                <p className="mt-2 text-sm">
+                    {locale === 'en' ? 'If the form does not load, email ' : 'Αν η φόρμα δεν φορτώσει, στείλτε email στο '}
+                    <a href="mailto:info@growexpert.gr" className="underline">info@growexpert.gr</a>.
+                    {' '}
+                    <a href={locale === 'en' ? '/en/privacy/' : '/privacy/'} className="underline">
+                        {locale === 'en' ? 'Privacy policy' : 'Πολιτική απορρήτου'}
+                    </a>
+                </p>
+            </div>
+        );
+    }
+
     if (fields.length === 0) {
         return null;
     }
