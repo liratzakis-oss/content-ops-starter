@@ -10,8 +10,11 @@
   "send_email": [
     {
       "name": "EMAIL",
-      "destination_address": "info@growexpert.gr"
+      "allowed_destination_addresses": ["info@growexpert.gr"]
     }
   ],
+  "observability": {
+    "enabled": true
+  },
   "previews": {}
 }
