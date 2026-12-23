@@ -42,7 +42,8 @@ async function handleContact(request, env) {
       subject: 'Νέο μήνυμα από τη φόρμα GrowExpert',
       text: `Όνομα: ${name}\nEmail: ${email}\n\nΜήνυμα:\n${message}\n`,
     });
-  } catch {
+  } catch (error) {
+    console.error('contact form send failed', error?.code || '', error?.message || '');
     return json({ ok: false, error: 'send_failed' }, 502);
   }
   return json({ ok: true });
