@@ -6,7 +6,7 @@ import { mapStylesToClassNames as mapStyles } from '../../../utils/map-styles-to
 import SubmitButtonFormControl from './SubmitButtonFormControl';
 
 export default function FormBlock(props) {
-    const formRef = React.createRef<HTMLFormElement>();
+    const formRef = React.useRef<HTMLFormElement>(null);
     const [status, setStatus] = React.useState<'idle' | 'sending' | 'success' | 'error'>('idle');
     const { fields = [], elementId, submitButton, className, styles = {}, 'data-sb-field-path': fieldPath } = props;
     if (fields.length === 0) {
@@ -15,7 +15,8 @@ export default function FormBlock(props) {
     async function handleSubmit(event) {
         event.preventDefault();
         if (status === 'sending') return;
-        const data = new FormData(formRef.current);
+        const form = event.currentTarget;
+        const data = new FormData(form);
         setStatus('sending');
         try {
             const response = await fetch('/api/contact', {
@@ -29,7 +30,7 @@ export default function FormBlock(props) {
                 })
             });
             if (!response.ok) throw new Error('send_failed');
-            formRef.current?.reset();
+            form.reset();
             setStatus('success');
         } catch {
             setStatus('error');
