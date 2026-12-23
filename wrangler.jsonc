@@ -16,5 +16,12 @@
   "observability": {
     "enabled": true
   },
-  "previews": {}
+  "previews": {
+    "send_email": [
+      {
+        "name": "EMAIL",
+        "allowed_destination_addresses": ["info@growexpert.gr"]
+      }
+    ]
+  }
 }
